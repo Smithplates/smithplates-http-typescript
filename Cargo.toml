@@ -11,7 +11,7 @@ publish = false
 [dependencies]
 askama = { version = "=0.16.1", default-features = false, features = ["derive", "std"] }
 serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
-smithplates-http-core = { git = "https://github.com/Smithplates/smithplates-http-core.git", rev = "1b4d652f0bd3730e3db94951f812f1c9d9f0082c" }
+smithplates-http-core = { git = "https://github.com/Smithplates/smithplates-http-core.git", rev = "b3f93de1a491312a57846b48afcbee4d289b7475" }
 
 [build-dependencies]
 smithplates-codegen-assets = { git = "https://github.com/Smithplates/smithplates-codegen-core.git", rev = "04f21b26d62fc2afb1b004db53d2ec7bda6b12f9" }
