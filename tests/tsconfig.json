@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "CommonJS",
+    "esModuleInterop": true,
+    "strict": true,
+    "noEmitOnError": true,
+    "types": ["node"],
+    "paths": { "generated/*": ["./src/generated/*", "./models/generated/*"] },
+    "outDir": "js"
+  },
+  "include": ["src", "models", "client.test.ts"]
+}

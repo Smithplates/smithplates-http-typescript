@@ -1,0 +1,12 @@
+{
+  "name": "smithplates-http-typescript-tests",
+  "private": true,
+  "scripts": {
+    "test": "node tests/clients.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "axios": "1.23.0",
+    "typescript": "5.9.3"
+  }
+}

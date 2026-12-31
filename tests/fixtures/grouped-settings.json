@@ -1,0 +1,12 @@
+{
+  "typescript": {
+    "http": {
+      "client": { "httpLibrary": "fetch", "mode": "async" },
+      "outputs": [
+        { "targets": ["client", "runtime"], "sourceOutputDir": "src/generated" },
+        { "targets": ["models"], "namespaces": ["example.api"], "sourceOutputDir": "src/generated" },
+        { "targets": ["models"], "namespaces": ["example.data"], "sourceOutputDir": "models/generated" }
+      ]
+    }
+  }
+}
