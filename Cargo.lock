@@ -260,7 +260,7 @@ dependencies = [
 [[package]]
 name = "smithplates-http-core"
 version = "0.1.0"
-source = "git+https://github.com/Smithplates/smithplates-http-core.git?rev=dfa6e9720df9e095ddfbdf412d0aaa7e27820585#dfa6e9720df9e095ddfbdf412d0aaa7e27820585"
+source = "git+https://github.com/Smithplates/smithplates-http-core.git?rev=1b4d652f0bd3730e3db94951f812f1c9d9f0082c#1b4d652f0bd3730e3db94951f812f1c9d9f0082c"
 dependencies = [
  "serde_json",
  "smithplates-codegen-core",
@@ -270,7 +270,7 @@ dependencies = [
 [[package]]
 name = "smithplates-http-traits"
 version = "0.1.0"
-source = "git+https://github.com/Smithplates/smithplates-http-core.git?rev=dfa6e9720df9e095ddfbdf412d0aaa7e27820585#dfa6e9720df9e095ddfbdf412d0aaa7e27820585"
+source = "git+https://github.com/Smithplates/smithplates-http-core.git?rev=1b4d652f0bd3730e3db94951f812f1c9d9f0082c#1b4d652f0bd3730e3db94951f812f1c9d9f0082c"
 dependencies = [
  "serde_json",
 ]
