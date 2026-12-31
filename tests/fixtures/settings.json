@@ -1,0 +1,10 @@
+{
+  "typescript": {
+    "http": {
+      "client": { "httpLibrary": "fetch" },
+      "outputs": [
+        { "sourceOutputDir": "src/generated", "testOutputDir": "test" }
+      ]
+    }
+  }
+}

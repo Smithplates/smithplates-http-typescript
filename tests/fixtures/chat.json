@@ -1,0 +1,290 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#ChatApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#ChatStream"
+        },
+        {
+          "target": "example#ListRooms"
+        },
+        {
+          "target": "example#SendRoomMessage"
+        },
+        {
+          "target": "example#WatchRoom"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {}
+      }
+    },
+    "example#ChatStream": {
+      "type": "operation",
+      "input": {
+        "target": "example#ClientMessage"
+      },
+      "output": {
+        "target": "example#ServerMessage"
+      },
+      "traits": {
+        "smithplates.codegen.http#websocket": {},
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/chat",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "rooms"
+        ]
+      }
+    },
+    "example#ClientMessage": {
+      "type": "union",
+      "members": {
+        "join": {
+          "target": "example#JoinRoom"
+        },
+        "leave": {
+          "target": "example#LeaveRoom"
+        },
+        "ping": {
+          "target": "example#Ping"
+        }
+      }
+    },
+    "example#JoinRoom": {
+      "type": "structure",
+      "members": {
+        "roomId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#LeaveRoom": {
+      "type": "structure",
+      "members": {
+        "roomId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ListRooms": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#RoomListOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/rooms",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "rooms"
+        ]
+      }
+    },
+    "example#Ping": {
+      "type": "structure",
+      "members": {
+        "nonce": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Pong": {
+      "type": "structure",
+      "members": {
+        "nonce": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Room": {
+      "type": "structure",
+      "members": {
+        "roomId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#RoomJoined": {
+      "type": "structure",
+      "members": {
+        "roomId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#RoomList": {
+      "type": "list",
+      "member": {
+        "target": "example#Room"
+      }
+    },
+    "example#RoomListOutput": {
+      "type": "structure",
+      "members": {
+        "rooms": {
+          "target": "example#RoomList",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#SendRoomMessage": {
+      "type": "operation",
+      "input": {
+        "target": "example#SendRoomMessageInput"
+      },
+      "output": {
+        "target": "example#ServerMessage"
+      },
+      "traits": {
+        "smithplates.codegen.http#websocket": {},
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/rooms/{roomId}/send",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "rooms"
+        ]
+      }
+    },
+    "example#SendRoomMessageInput": {
+      "type": "structure",
+      "members": {
+        "roomId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "text": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "tags": {
+          "target": "example#StringList"
+        },
+        "metadata": {
+          "target": "example#Room"
+        }
+      }
+    },
+    "example#ServerError": {
+      "type": "structure",
+      "members": {
+        "detail": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ServerMessage": {
+      "type": "union",
+      "members": {
+        "welcome": {
+          "target": "example#Welcome"
+        },
+        "roomJoined": {
+          "target": "example#RoomJoined"
+        },
+        "pong": {
+          "target": "example#Pong"
+        },
+        "error": {
+          "target": "example#ServerError"
+        }
+      }
+    },
+    "example#StringList": {
+      "type": "list",
+      "member": {
+        "target": "smithy.api#String"
+      }
+    },
+    "example#WatchRoom": {
+      "type": "operation",
+      "input": {
+        "target": "example#WatchRoomInput"
+      },
+      "output": {
+        "target": "example#ServerMessage"
+      },
+      "traits": {
+        "smithplates.codegen.http#websocket": {},
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/rooms/{roomId}/watch",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "rooms"
+        ]
+      }
+    },
+    "example#WatchRoomInput": {
+      "type": "structure",
+      "members": {
+        "roomId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Welcome": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

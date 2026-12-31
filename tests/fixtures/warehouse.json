@@ -1,0 +1,285 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#AssignShelfSku": {
+      "type": "operation",
+      "input": {
+        "target": "example#AssignShelfSkuInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#documentation": "POST with @httpHeader, one @httpLabel, and a primitive payload body member.",
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/shelves/{shelfId}/skus",
+          "code": 201
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#AssignShelfSkuInput": {
+      "type": "structure",
+      "members": {
+        "requestId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "X-Request-Id"
+          }
+        },
+        "shelfId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "tenant": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpQuery": "tenant",
+            "smithy.api#required": {}
+          }
+        },
+        "preview": {
+          "target": "smithy.api#Boolean",
+          "traits": {
+            "smithy.api#httpQuery": "preview"
+          }
+        },
+        "tags": {
+          "target": "example#StringList",
+          "traits": {
+            "smithy.api#httpQuery": "tag"
+          }
+        },
+        "sku": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Conflict": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 409
+      }
+    },
+    "example#CreateShelfItem": {
+      "type": "operation",
+      "input": {
+        "target": "example#CreateShelfItemInput"
+      },
+      "output": {
+        "target": "example#ShelfItemOutput"
+      },
+      "errors": [
+        {
+          "target": "example#Conflict"
+        },
+        {
+          "target": "example#ServiceUnavailable"
+        }
+      ],
+      "traits": {
+        "smithy.api#documentation": "POST with @httpHeader, @httpLabel path labels, and a nested structure @httpPayload body.",
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/warehouses/{warehouseId}/shelves/{shelfId}/items",
+          "code": 201
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#CreateShelfItemInput": {
+      "type": "structure",
+      "members": {
+        "contentType": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "content-type"
+          }
+        },
+        "idempotencyKey": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "X-Idempotency-Key"
+          }
+        },
+        "warehouseId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "shelfId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "details": {
+          "target": "example#ItemDetails",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ItemDetails": {
+      "type": "structure",
+      "members": {
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "description": {
+          "target": "smithy.api#String"
+        },
+        "tags": {
+          "target": "example#StringList"
+        },
+        "package": {
+          "target": "example#PackageDetails",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#PackageDetails": {
+      "type": "structure",
+      "members": {
+        "weightKg": {
+          "target": "smithy.api#Float",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "dimensions": {
+          "target": "example#PackageDimensions",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#PackageDimensions": {
+      "type": "structure",
+      "members": {
+        "lengthCm": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "widthCm": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "heightCm": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ServiceUnavailable": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithplates.codegen.http#httpProblem": {
+          "type": "https://example.com/errors/service-unavailable",
+          "title": "Service unavailable",
+          "code": 503
+        },
+        "smithy.api#error": "server"
+      }
+    },
+    "example#ShelfItemOutput": {
+      "type": "structure",
+      "members": {
+        "itemId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ShelfSkuOutput": {
+      "type": "structure",
+      "members": {
+        "shelfId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "sku": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#StringList": {
+      "type": "list",
+      "member": {
+        "target": "smithy.api#String"
+      }
+    },
+    "example#WarehouseApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#AssignShelfSku"
+        },
+        {
+          "target": "example#CreateShelfItem"
+        }
+      ],
+      "errors": [
+        {
+          "target": "example#ServiceUnavailable"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {}
+      }
+    }
+  }
+}

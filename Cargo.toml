@@ -1,0 +1,23 @@
+[package]
+name = "smithplates-http-typescript"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+license = "MIT"
+description = "Generate TypeScript models, Fetch, axios and WebSocket clients from Smithy"
+repository = "https://github.com/Smithplates/smithplates-http-typescript"
+publish = false
+
+[dependencies]
+askama = { version = "=0.16.1", default-features = false, features = ["derive", "std"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+smithplates-http-core = { git = "https://github.com/Smithplates/smithplates-http-core.git", rev = "79584d22b4f7e618a4db8b46c8b080269e8ab8ec" }
+
+[build-dependencies]
+smithplates-codegen-assets = { git = "https://github.com/Smithplates/smithplates-codegen-core.git", rev = "04f21b26d62fc2afb1b004db53d2ec7bda6b12f9" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
