@@ -4,6 +4,33 @@ Generate TypeScript models, Fetch or axios clients, and native WebSocket
 clients from a projected Smithy 2.0 JSON model. The Rust library and the
 standalone executable use the same HTTP planner, templates and renderer.
 
+## Standalone package prerequisites
+
+A standalone release depends only on the HTTP feature-core model package, not
+the aggregate `Smithplates/Smithplates` package or CLI:
+
+- Model package: `Smithplates/smithplates-http-core:v0.1.0`
+  (`smithplates-http-models` 0.1.0), containing the three HTTP trait models
+  imported before Smithy projection:
+  `smithplates.codegen.http.client-bindings.smithy`,
+  `smithplates.codegen.http.model-policies.smithy` and
+  `smithplates.codegen.http.smithy`.
+- Runtime libraries stay separate application prerequisites: Node.js 22 or
+  newer and npm for building and running generated TypeScript; install `axios`
+  in the application for axios clients. Fetch and WebSocket clients use the
+  platform APIs. Building the standalone executable requires Rust 1.101.0 and
+  the executable itself needs no Node.js installation at runtime.
+- The package installs only the `smithplates-http-typescript` executable. It
+  does not install or run the aggregate `smithplates` CLI and reads projected
+  Smithy 2.0 JSON on stdin.
+
+Keep the provider version, `Smithplates/smithplates-http-core:v0.1.0` and
+runtime pins aligned. To upgrade or roll back, replace the provider executable
+and matching model package together, then regenerate into a fresh output
+directory and compare before switching. Never mix model package versions or
+depend on `Smithplates/Smithplates`. Releases use only the guarded `Release`
+workflow after maintainer approval; do not tag or publish from a local branch.
+
 ## Run the example
 
 From the repository root, build with Rust 1.101.0 and generate the
